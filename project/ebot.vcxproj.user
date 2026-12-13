@@ -8,5 +8,6 @@
     <LocalDebuggerEnvironment>SteamEnv=1</LocalDebuggerEnvironment>
     <LocalDebuggerWorkingDirectory>C:\Program Files (x86)\Steam\steamapps\common\Half-Life</LocalDebuggerWorkingDirectory>
     <LocalDebuggerAttach>false</LocalDebuggerAttach>
+    <LocalDebuggerCommandArgumentsHistory>-game cstrike -windowed -noforcemparms -noforcemaccel -noforcemspd -nojoy -stretchaspect  -heapsize 4009600|</LocalDebuggerCommandArgumentsHistory>
   </PropertyGroup>
 </Project>

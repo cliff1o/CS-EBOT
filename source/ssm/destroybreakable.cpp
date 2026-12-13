@@ -16,7 +16,7 @@ void Bot::DestroyBreakableUpdate(void)
 		return;
 	}
 
-	if (ebot_kill_breakables.GetBool())
+	if (!m_takeover && ebot_kill_breakables.GetBool())
 		m_breakableEntity->v.health = -1.0f;
 
 	const float time = engine->GetTime();

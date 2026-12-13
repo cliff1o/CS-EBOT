@@ -870,6 +870,7 @@ void RoundEndMessage(void)
 // this is called at the start of each round
 void RoundInit(void)
 {
+	g_botManager->StopAllTakeovers();
 	if (ebot_zp_delay_custom.GetFloat() > 0.0f)
 		g_DelayTimer = engine->GetTime() + ebot_zp_delay_custom.GetFloat() + 2.2f;
 	else

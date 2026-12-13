@@ -460,7 +460,69 @@ static cell AMX_NATIVE_CALL n_Amxx_EBotClearRegisteredEnemyEntities(AMX* amx, ce
 	return 1;
 }
 
+// Legend takeover API. The version probe intentionally does not raise a native
+// error on an original EBot DLL, making mismatched deployments diagnosable.
+static cell AMX_NATIVE_CALL n_Amxx_EBotTakeoverVersion(AMX*, cell*) {
+    EnsureEbotLoaded();
+    using Fn = int (*)();
+    Fn fn = reinterpret_cast<Fn>(TryResolveRaw("Amxx_EBotTakeoverVersion"));
+    return fn ? fn() : 0;
+}
+NATIVE_INT_1I(Amxx_EBotTakeoverStart)
+NATIVE_INT_1I(Amxx_EBotTakeoverStop)
+NATIVE_INT_1I(Amxx_EBotTakeoverActive)
+static cell AMX_NATIVE_CALL n_Amxx_EBotTakeoverPause(AMX* amx, cell* params) {
+    using Fn = int (*)(int, float);
+    static Fn fn = nullptr;
+    RESOLVE_OR_RETURN(Fn, fn, "Amxx_EBotTakeoverPause", 0);
+    return fn(static_cast<int>(params[1]), amx_ctof(params[2]));
+}
+static cell AMX_NATIVE_CALL n_Amxx_EBotTakeoverMoveTo(AMX* amx, cell* params) {
+    using Fn = int (*)(int, const float*, float);
+    static Fn fn = nullptr;
+    RESOLVE_OR_RETURN(Fn, fn, "Amxx_EBotTakeoverMoveTo", 0);
+    const Vector v = ReadVector(amx, params[2]);
+    const float origin[3] = {v.x,v.y,v.z};
+    return fn(static_cast<int>(params[1]), origin, amx_ctof(params[3]));
+}
+static cell AMX_NATIVE_CALL n_Amxx_EBotTakeoverGetCommand(AMX* amx, cell* params) {
+    using Fn = int (*)(int, float*, float*, int*);
+    static Fn fn = nullptr;
+    RESOLVE_OR_RETURN(Fn, fn, "Amxx_EBotTakeoverGetCommand", 0);
+    float view[3]{}, move[3]{};
+    int buttons = 0;
+    const int result = fn(static_cast<int>(params[1]), view, move, &buttons);
+    if (result) {
+        WriteVector(amx, params[2], Vector{view[0],view[1],view[2]});
+        WriteVector(amx, params[3], Vector{move[0],move[1],move[2]});
+        *MF_GetAmxAddr(amx, params[4]) = static_cast<cell>(buttons);
+    }
+    return result;
+}
+static cell AMX_NATIVE_CALL n_Amxx_EBotTakeoverGetStatus(AMX* amx, cell* params) {
+    using Fn = int (*)(int, int*, float*);
+    static Fn fn = nullptr;
+    RESOLVE_OR_RETURN(Fn, fn, "Amxx_EBotTakeoverGetStatus", 0);
+    int status[8]{};
+    float metrics[3]{};
+    const int result = fn(static_cast<int>(params[1]), status, metrics);
+    if (result) {
+        cell* out = MF_GetAmxAddr(amx, params[2]);
+        for (int i=0; i<8; ++i) out[i] = static_cast<cell>(status[i]);
+        WriteVector(amx, params[3], Vector{metrics[0],metrics[1],metrics[2]});
+    }
+    return result;
+}
+
 AMX_NATIVE_INFO g_ebotNatives[] = {
+    {"Amxx_EBotTakeoverVersion", n_Amxx_EBotTakeoverVersion},
+    {"Amxx_EBotTakeoverStart", n_Amxx_EBotTakeoverStart},
+    {"Amxx_EBotTakeoverStop", n_Amxx_EBotTakeoverStop},
+    {"Amxx_EBotTakeoverActive", n_Amxx_EBotTakeoverActive},
+    {"Amxx_EBotTakeoverPause", n_Amxx_EBotTakeoverPause},
+    {"Amxx_EBotTakeoverMoveTo", n_Amxx_EBotTakeoverMoveTo},
+    {"Amxx_EBotTakeoverGetCommand", n_Amxx_EBotTakeoverGetCommand},
+    {"Amxx_EBotTakeoverGetStatus", n_Amxx_EBotTakeoverGetStatus},
 	{"Amxx_RunEBot", n_Amxx_RunEBot},
 	{"Amxx_EBotVersion", n_Amxx_EBotVersion},
 	{"Amxx_IsEBot", n_Amxx_IsEBot},

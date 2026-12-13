@@ -970,8 +970,10 @@ void Touch_Post(edict_t* pentTouched, edict_t* pentOther)
 	// is called twice, once for each entity moving.
 
 	Bot* bot = g_botManager->GetBot(pentOther);
-	if (bot)
-		bot->CheckTouchEntity(pentTouched);
+    if (!bot && !FNullEnt(pentOther))
+        bot = g_botManager->GetTakeover(ENTINDEX(pentOther) - 1);
+    if (bot)
+        bot->CheckTouchEntity(pentTouched);
 
 
 	//Touch event is not called for players in semiclip.
@@ -1035,6 +1037,7 @@ void ClientDisconnect(edict_t* ent)
 		ResetPlayerDuckingState(clientIndex + 1);
 	}
 	RadioClientDisconnected(ent);
+	g_botManager->StopTakeover(clientIndex);
 
 	// check if its a bot
 	Bot* bot = g_botManager->GetBot(clientIndex);
@@ -2237,6 +2240,7 @@ void ServerActivate(edict_t* pentEdictList, int edictCount, int clientMax)
 
 void ServerDeactivate(void)
 {
+	g_botManager->StopAllTakeovers();
 	// this function is called when the server is shutting down. A particular note about map
 	// changes: changing the map means shutting down the server and starting a new one. Of course
 	// this process is transparent to the user, but either in single player when the hero reaches
@@ -2456,6 +2460,7 @@ void StartFrame_Post(void)
 	// for the bots by the MOD side, remember).  Post version called only by metamod.
 
 	g_botManager->Think();
+	g_botManager->ThinkTakeovers();
 	RETURN_META(MRES_IGNORED);
 }
 
@@ -2846,6 +2851,7 @@ exportc int Meta_Detach(PLUG_LOADTIME now, PL_UNLOAD_REASON reason)
 		return false; // returning false prevents metamod from unloading this plugin
 	}
 
+	g_botManager->StopAllTakeovers();
 	g_botManager->RemoveAll(); // kick all bots off this server
 	UnregisterBreakableDamageHooks();
 	return true;
@@ -3853,4 +3859,81 @@ DLL_ENTRYPOINT
 		FreeLibraryMemory(); // free everything that's freeable
 
 	DLL_RETENTRY; // the return data type is OS specific too
+}
+
+
+// Legend takeover API v1. Explicitly separate from ordinary EBot APIs.
+C_DLLEXPORT int Amxx_EBotTakeoverVersion(void) { return 1; }
+C_DLLEXPORT int Amxx_EBotTakeoverStart(int index)
+{
+    return g_botManager && index >= 1 && index <= 32 && g_botManager->StartTakeover(index - 1);
+}
+C_DLLEXPORT int Amxx_EBotTakeoverStop(int index)
+{
+    if (!g_botManager || index < 1 || index > 32) return 0;
+    g_botManager->StopTakeover(index - 1);
+    return 1;
+}
+C_DLLEXPORT int Amxx_EBotTakeoverActive(int index)
+{
+    return g_botManager && index >= 1 && index <= 32 && g_botManager->GetTakeover(index - 1) != nullptr;
+}
+C_DLLEXPORT int Amxx_EBotTakeoverPause(int index, float seconds)
+{
+    if (!g_botManager || index < 1 || index > 32) return 0;
+    Bot *bot = g_botManager->GetTakeover(index - 1);
+    if (!bot) return 0;
+    bot->m_takeoverPauseUntil = engine->GetTime() + cclampf(seconds, 0.0f, 60.0f);
+    bot->m_takeoverCommandReady = false;
+    return 1;
+}
+// Direct native MoveTo override; returns to automatic pursuit when expired.
+C_DLLEXPORT int Amxx_EBotTakeoverMoveTo(int index, const float *origin, float seconds)
+{
+    if (!g_botManager || index < 1 || index > 32 || !origin) return 0;
+    Bot *bot = g_botManager->GetTakeover(index - 1);
+    if (!bot) return 0;
+    bot->m_takeoverMoveTarget = Vector(origin[0], origin[1], origin[2]);
+    bot->m_takeoverMoveUntil = engine->GetTime() + cclampf(seconds, 0.0f, 10.0f);
+    return 1;
+}
+// 0 = inactive, 1 = normal command, 2 = active but no input (paused/frozen/initializing).
+C_DLLEXPORT int Amxx_EBotTakeoverGetCommand(int index, float *view, float *move, int *buttons)
+{
+    if (!g_botManager || index < 1 || index > 32 || !view || !move || !buttons) return 0;
+    Bot *bot = g_botManager->GetTakeover(index - 1);
+    if (!bot) return 0;
+    view[0] = bot->m_takeoverView.x;
+    view[1] = bot->m_takeoverView.y;
+    view[2] = bot->m_takeoverView.z;
+    move[0] = move[1] = move[2] = 0.0f;
+    *buttons = 0;
+    if (!bot->m_takeoverCommandReady || bot->m_takeoverPauseUntil > engine->GetTime() ||
+        (bot->pev->flags & FL_FROZEN) || bot->pev->maxspeed <= 1.0f)
+        return 2;
+    move[0] = bot->m_takeoverCommandMove.x;
+    move[1] = bot->m_takeoverCommandMove.y;
+    move[2] = bot->m_takeoverCommandMove.z;
+    *buttons = bot->m_takeoverCommandButtons;
+    return 1;
+}
+// status[0..7] = enemy, current waypoint, goal, remaining, process, stuck,
+//                direct reachable, edge flags; metrics[0..2] = stuck seconds, forward, side.
+C_DLLEXPORT int Amxx_EBotTakeoverGetStatus(int index, int *status, float *metrics)
+{
+    if (!g_botManager || index < 1 || index > 32 || !status || !metrics) return 0;
+    Bot *bot = g_botManager->GetTakeover(index - 1);
+    if (!bot) return 0;
+    status[0] = FNullEnt(bot->m_nearestEnemy) ? 0 : ENTINDEX(bot->m_nearestEnemy);
+    status[1] = bot->m_currentWaypointIndex;
+    status[2] = bot->m_currentGoalIndex;
+    status[3] = bot->m_navNode.Length();
+    status[4] = static_cast<int>(bot->GetCurrentState());
+    status[5] = bot->m_isStuck;
+    status[6] = bot->m_isEnemyReachable;
+    status[7] = bot->m_currentTravelFlags;
+    metrics[0] = bot->m_stuckTime;
+    metrics[1] = bot->m_takeoverCommandMove.x;
+    metrics[2] = bot->m_takeoverCommandMove.y;
+    return 1;
 }

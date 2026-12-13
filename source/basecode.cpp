@@ -105,12 +105,46 @@ static bool HasStandingPlayerSpaceAboveDuckBoost(edict_t *player) {
   return tr.flFraction >= 1.0f;
 }
 
-static void RunBotPlayerMove(edict_t *fakeclient, const float *viewangles,
-                             const float forwardmove, const float sidemove,
-                             const float upmove, const uint16_t buttons,
-                             const uint8_t impulse, const uint8_t msec) {
-  g_engfuncs.pfnRunPlayerMove(fakeclient, viewangles, forwardmove, sidemove,
-                              upmove, buttons, impulse, msec);
+// Ordinary bots still use the engine's original fake-client movement call.
+// For a human, emit an input snapshot instead; the real client remains the
+// owner of its engine movement simulation and receives one normal usercmd.
+void Bot::EmitMove(const Vector &moveAngles, float forward, float side,
+                   float up, uint16_t buttons, uint8_t impulse, uint8_t msec) {
+  if (!m_takeover) {
+    g_engfuncs.pfnRunPlayerMove(m_myself, moveAngles, forward, side, up,
+                                buttons, impulse, msec);
+    return;
+  }
+  if (!m_takeoverActive)
+    return;
+  Vector view = pev->v_angle;
+  // Ladder and water movement depend on the movement pitch. Preserve the
+  // native navigation angles there rather than rotating only horizontal axes.
+  if (IsOnLadder() || IsInWater())
+    view = moveAngles;
+  view.ClampAngles();
+  view.z = 0.0f;
+  m_takeoverView = view;
+  if (!IsOnLadder() && !IsInWater()) {
+    float sine, cosine;
+    csincosf(Math::DegreeToRadian(AngleNormalize(moveAngles.y - view.y)), sine, cosine);
+    const float f = forward * cosine + side * sine;
+    const float r = -forward * sine + side * cosine;
+    forward = f;
+    side = r;
+  }
+  buttons &= ~(IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_ATTACK2 | IN_RELOAD);
+  if (forward > 1.0f) buttons |= IN_FORWARD;
+  else if (forward < -1.0f) buttons |= IN_BACK;
+  if (side > 1.0f) buttons |= IN_MOVERIGHT;
+  else if (side < -1.0f) buttons |= IN_MOVELEFT;
+  if ((pev->flags & FL_FROZEN) || pev->maxspeed <= 1.0f) {
+    forward = side = up = 0.0f;
+    buttons = 0;
+  }
+  m_takeoverCommandMove = Vector(forward, side, up);
+  m_takeoverCommandButtons = buttons;
+  m_takeoverCommandReady = true;
 }
 
 static bool IsPlayerOnDoubleJumpWaypoint(edict_t *player,
@@ -920,8 +954,8 @@ void Bot::BaseUpdate(void) {
     else {
       if (m_isAlive) {
         const bool stopThisBot =
-            ebot_stopbots.GetBool() ||
-            (m_isZombieBot && ebot_stopzombiebots.GetBool());
+            !m_takeover && (ebot_stopbots.GetBool() ||
+            (m_isZombieBot && ebot_stopzombiebots.GetBool()));
         if (ladderJumpNoInputActive) {
           pev->buttons = 0;
           m_oldButtons = 0;
@@ -934,7 +968,10 @@ void Bot::BaseUpdate(void) {
           DebugModeMsg();
           m_moveSpeed = 0.0f;
           m_strafeSpeed = 0.0f;
-          UpdateProcess();
+          if (m_takeover && GetCurrentState() == Process::Default)
+            TakeoverDecision();
+          else
+            UpdateProcess();
           MoveAction();
           HandleZombieBoost();
           UpdateHumanParachuteUse(tempTimer);
@@ -950,7 +987,10 @@ void Bot::BaseUpdate(void) {
       else {
         m_isSlowThink = true;
         
-        CheckSlowThink();
+        if (m_takeover)
+          TakeoverSlowThink();
+        else
+          CheckSlowThink();
 
         float slowThinkMin = 0.9f;
         float slowThinkMax = 1.1f;
@@ -1005,7 +1045,7 @@ void Bot::BaseUpdate(void) {
         m_lookYawVel = 0.0f;
         m_lookPitchVel = 0.0f;
         m_msecInterval = tempTimer;
-        RunBotPlayerMove(m_myself, pev->v_angle, 0.0f, 0.0f, 0.0f, 0, 0,
+        EmitMove(pev->v_angle, 0.0f, 0.0f, 0.0f, 0, 0,
                          m_msecVal);
         return;
       }
@@ -1062,7 +1102,7 @@ void Bot::BaseUpdate(void) {
           m_lastAt = m_lookAt;
         } else {
           if (IsInViewCone(m_lookAt)) {
-            RunBotPlayerMove(m_myself, m_moveAngles, m_moveSpeed,
+            EmitMove(m_moveAngles, m_moveSpeed,
                              m_strafeSpeed, 0.0f, m_buttons, m_impulse,
                              m_msecVal);
             return;
@@ -1120,7 +1160,7 @@ void Bot::BaseUpdate(void) {
       pev->angles.ClampAngles();
     }
 
-    RunBotPlayerMove(m_myself, m_moveAngles, m_moveSpeed, m_strafeSpeed, 0.0f,
+    EmitMove(m_moveAngles, m_moveSpeed, m_strafeSpeed, 0.0f,
                      m_buttons, m_impulse, m_msecVal);
   }
 }
@@ -2291,6 +2331,8 @@ void Bot::ScheduleHealthMultiplier(void)
 
 void Bot::ApplyPendingHealthMultiplier(const float time)
 {
+    if (m_takeover)
+        return;
     if (m_healthMultiplierTime <= 0.0f || m_healthMultiplierTime > time)
         return;
 

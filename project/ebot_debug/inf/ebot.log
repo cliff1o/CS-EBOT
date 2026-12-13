@@ -1,0 +1,5 @@
+﻿..\source\tinythread.cpp(28,12): fatal error : 'unistd.h' file not found
+..\source\control.cpp(1404,25): error : expected unqualified-id
+..\source\control.cpp(1406,60): error : expected expression
+..\source\control.cpp(1407,33): error : expected expression
+..\source\control.cpp(1419,22): error : expected expression

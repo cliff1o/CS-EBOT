@@ -211,3 +211,19 @@ stock bool:Amxx_EBotBridgeLoaded()
 {
 	return Amxx_RunEBot();
 }
+
+// Legend human takeover API (requires patched EBot 1.16k + Bridge 1.0.2).
+// All player indices are 1-based. Does not change Amxx_IsEBot for humans.
+native Amxx_EBotTakeoverVersion(); // 0 = original/unavailable, 1 = supported
+native Amxx_EBotTakeoverStart(index);
+native Amxx_EBotTakeoverStop(index);
+native Amxx_EBotTakeoverActive(index);
+native Amxx_EBotTakeoverPause(index, Float:seconds);
+// Temporarily use the original Bot::MoveTo directly (not a route search).
+// Returns to hunt after seconds, or when close enough. Skips active ladder/jump/lift traversal.
+native Amxx_EBotTakeoverMoveTo(index, const Float:origin[3], Float:seconds = 0.5);
+// 0 = inactive; 1 = computed input; 2 = active, suppress input (paused/frozen/initializing)
+native Amxx_EBotTakeoverGetCommand(index, Float:view[3], Float:move[3], &buttons);
+// status: enemy, waypoint, goal, remaining, process, stuck, direct, edge
+// metrics: stuck time, forwardmove, sidemove
+native Amxx_EBotTakeoverGetStatus(index, status[8], Float:metrics[3]);

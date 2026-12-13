@@ -471,6 +471,28 @@ public:
   float m_tempstrafeSpeed{0.0f}; // temp speed sideways
   float m_sidePreference{0.0f}; // makes bots appear more human like on big maps
 
+  // Human takeover AI: never registered in m_bots, never a fake client.
+  bool m_takeover{false};
+  bool m_takeoverActive{false};
+  bool m_takeoverCommandReady{false};
+  int m_takeoverUserId{0};
+  float m_takeoverTargetTime{0.0f};
+  float m_takeoverPathTime{0.0f};
+  float m_takeoverPauseUntil{0.0f};
+  float m_takeoverMoveUntil{0.0f};
+  Vector m_takeoverMoveTarget{nullvec};
+  float m_takeoverSkipUntil[33]{};
+  int m_takeoverPathFailures{0};
+  int16_t m_takeoverRequestedGoal{-1};
+  Vector m_takeoverView{nullvec};
+  Vector m_takeoverCommandMove{nullvec};
+  uint16_t m_takeoverCommandButtons{0};
+  Bot(edict_t *human); // does NOT create, reconnect or modify the player entity
+  void TakeoverDecision(void);
+  void TakeoverSlowThink(void);
+  void EmitMove(const Vector &moveAngles, float forward, float side, float up,
+                uint16_t buttons, uint8_t impulse, uint8_t msec);
+
   edict_t *m_myself{nullptr};
   edict_t *m_avoid{nullptr};
   edict_t *m_waiting{nullptr};
@@ -882,6 +904,13 @@ public:
   Bot *m_bots[32]{nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
                   nullptr, nullptr, nullptr, nullptr, nullptr, nullptr, nullptr,
                   nullptr, nullptr, nullptr, nullptr}; // all available bots
+  Bot *m_takeovers[32]{};
+  bool m_takeoverThinking{false};
+  Bot *GetTakeover(int index); // zero-based; only live, valid human takeover
+  bool StartTakeover(int index);
+  void StopTakeover(int index);
+  void StopAllTakeovers(void);
+  void ThinkTakeovers(void);
   CArray<char *> m_avatars;                            // storing the steam ids
 
   BotControl(void);
