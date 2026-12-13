@@ -3,11 +3,11 @@ AI Bot for Counter-Strike based on SyPB, this bot is only for zombie plague/esca
 
 ### Try bots on public Counter-Strike 1.6 servers
 
-- `csko.cz:27017` — custom zombie based on Zombie Plague (maps are in fog or partial darkness)
-- `csko.cz:27031` — Zombie Plague 4.3 (complete darkness)  
-- `csko.cz:27070` — zombie escape
+- `csko.cz:27017` ï¿½ custom zombie based on Zombie Plague (maps are in fog or partial darkness)
+- `csko.cz:27031` ï¿½ Zombie Plague 4.3 (complete darkness)  
+- `csko.cz:27070` ï¿½ zombie escape
 
-  
+   
 <br>
 
 [Click HERE To Join E-BOT Discord Community](http://discord.gg/v7PesBamXt)
