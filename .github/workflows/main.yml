@@ -1,12 +1,60 @@
-name: Build For Linux
+name: Build EBot Legend Takeover
 
-on: [push]
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
+  windows:
+    name: Windows-x86
+    runs-on: windows-2022
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSVC x86
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x86
+
+      - name: Build EBot and Bridge
+        shell: cmd
+        run: call build_takeover_windows.bat
+
+      - name: Verify x86 binaries and takeover exports
+        shell: pwsh
+        run: |
+          $files = @('project/build_win/ebot.dll', 'amxx_bridge/build_win/ebot_bridge_amxx.dll')
+          foreach ($file in $files) {
+            if (!(Test-Path $file)) { throw "Missing: $file" }
+            $headers = dumpbin /headers $file | Out-String
+            if ($LASTEXITCODE -ne 0 -or $headers -notmatch '14C machine \(x86\)') { throw "Not x86: $file" }
+          }
+          $exports = dumpbin /exports $files[0] | Out-String
+          if ($LASTEXITCODE -ne 0) { throw 'dumpbin failed' }
+          foreach ($symbol in @('Version','Start','Stop','Active','Pause','MoveTo','GetCommand','GetStatus')) {
+            if ($exports -notmatch "Amxx_EBotTakeover$symbol\b") { throw "Missing takeover export: $symbol" }
+          }
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ebot-windows-x86
+          if-no-files-found: error
+          path: |
+            project/build_win/ebot.dll
+            amxx_bridge/build_win/ebot_bridge_amxx.dll
+            amxx_bridge/include/ebot_bridge.inc
+            legend_takeover/
+
   linux:
     name: Linux-i386
-    runs-on: ubuntu-latest
-
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
@@ -16,32 +64,49 @@ jobs:
 
       - name: Install 32-bit dependencies
         run: |
-          sudo dpkg --add-architecture i386
-          sudo apt update
-          sudo apt install -y \
-            build-essential \
-            clang \
-            cmake \
-            gcc-multilib \
-            g++-multilib \
-            libc6-dev-i386 \
-            libstdc++6:i386
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang lld cmake \
+            gcc-multilib g++-multilib libc6-dev-i386
 
-      - name: Test -m32 support manually
+      - name: Test 32-bit toolchains
         run: |
-          echo "int main() { return 0; }" > test.cpp
-          g++ -m32 test.cpp -o test32 || { echo "ERROR: 32-bit compilation failed. Check multilib setup."; exit 1; }
+          echo 'int main() { return 0; }' > /tmp/ebot-test.cpp
+          g++ -m32 /tmp/ebot-test.cpp -o /tmp/ebot-test-gcc
+          /usr/bin/clang++ -m32 -flto -fuse-ld=lld /tmp/ebot-test.cpp -o /tmp/ebot-test-clang
+          file /tmp/ebot-test-gcc /tmp/ebot-test-clang
 
-      - name: Build Project
+      - name: Build EBot
         run: |
-          cd project
-          mkdir -p build
-          cd build
-          cmake .. -DCMAKE_BUILD_TYPE=Release
-          make -j$(nproc)
+          cmake -S project -B project/build \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCLANG_C=/usr/bin/clang \
+            -DCLANG_CXX=/usr/bin/clang++ \
+            -DCMAKE_SHARED_LINKER_FLAGS=-fuse-ld=lld
+          cmake --build project/build --parallel "$(nproc)"
 
-      - name: Upload artifacts
+      - name: Build AMXX Bridge
+        run: bash amxx_bridge/build_linux.sh
+
+      - name: Verify i386 binaries and takeover exports
+        run: |
+          for f in project/build/ebot/ebot.so amxx_bridge/build/ebot_bridge_amxx_i386.so; do
+            test -s "$f"
+            file "$f"
+            readelf -h "$f" | grep -E 'Class:.*ELF32'
+            readelf -h "$f" | grep -E 'Machine:.*Intel 80386'
+          done
+          nm -D --defined-only project/build/ebot/ebot.so > /tmp/ebot-exports.txt
+          for suffix in Version Start Stop Active Pause MoveTo GetCommand GetStatus; do
+            grep -E "[[:space:]]Amxx_EBotTakeover${suffix}$" /tmp/ebot-exports.txt
+          done
+
+      - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ebot-linux
-          path: project/build/ebot/ebot.so
+          name: ebot-linux-i386
+          if-no-files-found: error
+          path: |
+            project/build/ebot/ebot.so
+            amxx_bridge/build/ebot_bridge_amxx_i386.so
+            amxx_bridge/include/ebot_bridge.inc
+            legend_takeover/

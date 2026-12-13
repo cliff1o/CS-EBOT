@@ -15,7 +15,7 @@
 "??__Eg_seed@@YAXXZ":                   # @"??__Eg_seed@@YAXXZ"
 Lfunc_begin0:
 	.cv_func_id 0
-	.cv_file	1 "C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\source\\globals.cpp" "C2EBB58C34D632204ADE45E9C840324A" 1
+	.cv_file	1 "C:\\Github\\CS-EBOT\\source\\globals.cpp" "C2EBB58C34D632204ADE45E9C840324A" 1
 	.cv_loc	0 1 0 0                         # ..\source\globals.cpp:0:0
 	.cv_fpo_proc	"??__Eg_seed@@YAXXZ" 0
 # %bb.0:
@@ -159,7 +159,7 @@ Lfunc_end3:
 "??0?$CArray@UEnemyEntityEntry@@@@QAE@F@Z": # @"??0?$CArray@UEnemyEntityEntry@@@@QAE@F@Z"
 Lfunc_begin4:
 	.cv_func_id 4
-	.cv_file	3 "C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\include\\clib.h" "1F2E10E60419D96869A248F1B54B9489" 1
+	.cv_file	3 "C:\\Github\\CS-EBOT\\include\\clib.h" "1F2E10E60419D96869A248F1B54B9489" 1
 	.cv_loc	4 3 800 0                       # ..\include\clib.h:800:0
 	.cv_fpo_proc	"??0?$CArray@UEnemyEntityEntry@@@@QAE@F@Z" 4
 # %bb.0:
@@ -421,7 +421,7 @@ Lfunc_end7:
 "??0WeaponProperty@@QAE@XZ":            # @"??0WeaponProperty@@QAE@XZ"
 Lfunc_begin8:
 	.cv_func_id 8
-	.cv_file	4 "C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\include\\core.h" "6925D2707C10B766A30F663E5F5E4CDB" 1
+	.cv_file	4 "C:\\Github\\CS-EBOT\\include\\core.h" "6925D2707C10B766A30F663E5F5E4CDB" 1
 	.cv_loc	8 4 434 0                       # ..\include\core.h:434:0
 	.cv_fpo_proc	"??0WeaponProperty@@QAE@XZ" 0
 # %bb.0:
@@ -1123,7 +1123,7 @@ Lfunc_end20:
 "?GetNull@Vector@@SAABV1@XZ":           # @"?GetNull@Vector@@SAABV1@XZ"
 Lfunc_begin21:
 	.cv_func_id 21
-	.cv_file	7 "C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\include\\runtime.h" "64F4EC9C5F52ED9B95CF04654E32CF7E" 1
+	.cv_file	7 "C:\\Github\\CS-EBOT\\include\\runtime.h" "64F4EC9C5F52ED9B95CF04654E32CF7E" 1
 	.cv_loc	21 7 531 0                      # ..\include\runtime.h:531:0
 	.cv_fpo_proc	"?GetNull@Vector@@SAABV1@XZ" 0
 # %bb.0:
@@ -1481,7 +1481,7 @@ Lfunc_end27:
 "??0EnemyEntityEntry@@QAE@XZ":          # @"??0EnemyEntityEntry@@QAE@XZ"
 Lfunc_begin28:
 	.cv_func_id 28
-	.cv_file	8 "C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\include\\globals.h" "51312FCA10F59C862904A74CAB0D2AEE" 1
+	.cv_file	8 "C:\\Github\\CS-EBOT\\include\\globals.h" "51312FCA10F59C862904A74CAB0D2AEE" 1
 	.cv_loc	28 8 66 0                       # ..\include\globals.h:66:0
 	.cv_fpo_proc	"??0EnemyEntityEntry@@QAE@XZ" 0
 # %bb.0:
@@ -3050,7 +3050,7 @@ Ltmp106:
 Ltmp108:
 	.short	4353                            # Record kind: S_OBJNAME
 	.long	0                               # Signature
-	.asciz	"C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\project\\ebot_debug\\obj\\globals.obj" # Object name
+	.asciz	"C:\\Github\\CS-EBOT\\project\\ebot_debug\\obj\\globals.obj" # Object name
 	.p2align	2, 0x0
 Ltmp109:
 	.short	Ltmp111-Ltmp110                 # Record length
@@ -6327,15 +6327,18 @@ Ltmp631:
 	.byte	242
 	.byte	241
 	# StringId (0x1039)
-	.short	0x5a                            # Record length
+	.short	0x2a                            # Record length
 	.short	0x1605                          # Record kind: LF_STRING_ID
 	.long	0x0                             # Id
-	.asciz	"C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\include\\clib.h" # StringData
+	.asciz	"C:\\Github\\CS-EBOT\\include\\clib.h" # StringData
+	.byte	243
+	.byte	242
+	.byte	241
 	# UdtSourceLine (0x103A)
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x1038                          # UDT: CArray<EnemyEntityEntry>
-	.long	0x1039                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\clib.h
+	.long	0x1039                          # SourceFile: C:\Github\CS-EBOT\include\clib.h
 	.long	0x318                           # LineNumber
 	# Pointer (0x103B)
 	.short	0xa                             # Record length
@@ -6661,7 +6664,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x1058                          # UDT: CPtr<EnemyEntityEntry>
-	.long	0x1039                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\clib.h
+	.long	0x1039                          # SourceFile: C:\Github\CS-EBOT\include\clib.h
 	.long	0x2be                           # LineNumber
 	# FieldList (0x105A)
 	.short	0x2a                            # Record length
@@ -6693,16 +6696,15 @@ Ltmp631:
 	.byte	242
 	.byte	241
 	# StringId (0x105C)
-	.short	0x5e                            # Record length
+	.short	0x2a                            # Record length
 	.short	0x1605                          # Record kind: LF_STRING_ID
 	.long	0x0                             # Id
-	.asciz	"C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\include\\globals.h" # StringData
-	.byte	241
+	.asciz	"C:\\Github\\CS-EBOT\\include\\globals.h" # StringData
 	# UdtSourceLine (0x105D)
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x105b                          # UDT: EnemyEntityEntry
-	.long	0x105c                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\globals.h
+	.long	0x105c                          # SourceFile: C:\Github\CS-EBOT\include\globals.h
 	.long	0x42                            # LineNumber
 	# MemberFuncId (0x105E)
 	.short	0x12                            # Record length
@@ -6815,15 +6817,18 @@ Ltmp631:
 	.byte	242
 	.byte	241
 	# StringId (0x1067)
-	.short	0x5a                            # Record length
+	.short	0x2a                            # Record length
 	.short	0x1605                          # Record kind: LF_STRING_ID
 	.long	0x0                             # Id
-	.asciz	"C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\include\\core.h" # StringData
+	.asciz	"C:\\Github\\CS-EBOT\\include\\core.h" # StringData
+	.byte	243
+	.byte	242
+	.byte	241
 	# UdtSourceLine (0x1068)
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x1066                          # UDT: WeaponProperty
-	.long	0x1067                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\core.h
+	.long	0x1067                          # SourceFile: C:\Github\CS-EBOT\include\core.h
 	.long	0x1b2                           # LineNumber
 	# Pointer (0x1069)
 	.short	0xa                             # Record length
@@ -6999,7 +7004,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x1075                          # UDT: Clients
-	.long	0x1067                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\core.h
+	.long	0x1067                          # SourceFile: C:\Github\CS-EBOT\include\core.h
 	.long	0x19b                           # LineNumber
 	# FieldList (0x1077)
 	.short	0x2e                            # Record length
@@ -7035,7 +7040,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x1078                          # UDT: MenuText
-	.long	0x1067                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\core.h
+	.long	0x1067                          # SourceFile: C:\Github\CS-EBOT\include\core.h
 	.long	0x195                           # LineNumber
 	# Struct (0x107A)
 	.short	0x2a                            # Record length
@@ -7135,17 +7140,16 @@ Ltmp631:
 	.asciz	"edict_s"                       # Name
 	.asciz	".?AUedict_s@@"                 # LinkageName
 	# StringId (0x107F)
-	.short	0x5e                            # Record length
+	.short	0x2a                            # Record length
 	.short	0x1605                          # Record kind: LF_STRING_ID
 	.long	0x0                             # Id
-	.asciz	"C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\include\\engine.h" # StringData
-	.byte	242
+	.asciz	"C:\\Github\\CS-EBOT\\include\\engine.h" # StringData
 	.byte	241
 	# UdtSourceLine (0x1080)
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x107e                          # UDT: edict_s
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x67f                           # LineNumber
 	# Pointer (0x1081)
 	.short	0xa                             # Record length
@@ -7646,16 +7650,15 @@ Ltmp631:
 	.byte	242
 	.byte	241
 	# StringId (0x10A4)
-	.short	0x5e                            # Record length
+	.short	0x2a                            # Record length
 	.short	0x1605                          # Record kind: LF_STRING_ID
 	.long	0x0                             # Id
-	.asciz	"C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\include\\runtime.h" # StringData
-	.byte	241
+	.asciz	"C:\\Github\\CS-EBOT\\include\\runtime.h" # StringData
 	# UdtSourceLine (0x10A5)
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x10a3                          # UDT: Vector
-	.long	0x10a4                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\runtime.h
+	.long	0x10a4                          # SourceFile: C:\Github\CS-EBOT\include\runtime.h
 	.long	0x148                           # LineNumber
 	# Pointer (0x10A6)
 	.short	0xa                             # Record length
@@ -7694,7 +7697,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x10a8                          # UDT: link_s
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x37f                           # LineNumber
 	# Array (0x10AA)
 	.short	0xe                             # Record length
@@ -8548,7 +8551,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x10ad                          # UDT: entvars_s
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x5dc                           # LineNumber
 	# Pointer (0x10AF)
 	.short	0xa                             # Record length
@@ -9096,7 +9099,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x10df                          # UDT: CArray<NameItem>
-	.long	0x1039                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\clib.h
+	.long	0x1039                          # SourceFile: C:\Github\CS-EBOT\include\clib.h
 	.long	0x318                           # LineNumber
 	# Pointer (0x10E1)
 	.short	0xa                             # Record length
@@ -9412,7 +9415,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x10fc                          # UDT: CPtr<NameItem>
-	.long	0x1039                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\clib.h
+	.long	0x1039                          # SourceFile: C:\Github\CS-EBOT\include\clib.h
 	.long	0x2be                           # LineNumber
 	# Array (0x10FE)
 	.short	0xe                             # Record length
@@ -9456,7 +9459,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x1100                          # UDT: NameItem
-	.long	0x1067                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\core.h
+	.long	0x1067                          # SourceFile: C:\Github\CS-EBOT\include\core.h
 	.long	0x17c                           # LineNumber
 	# MemberFuncId (0x1102)
 	.short	0x12                            # Record length
@@ -10834,7 +10837,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x11bf                          # UDT: <unnamed-tag>
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x3a4                           # LineNumber
 	# ArgList (0x11C1)
 	.short	0x12                            # Record length
@@ -11104,7 +11107,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x11e7                          # UDT: <unnamed-tag>
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x3af                           # LineNumber
 	# ArgList (0x11E9)
 	.short	0x12                            # Record length
@@ -11937,7 +11940,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x1260                          # UDT: <unnamed-tag>
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x3bc                           # LineNumber
 	# ArgList (0x1262)
 	.short	0x16                            # Record length
@@ -13184,7 +13187,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x1282                          # UDT: enginefuncs_s
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x417                           # LineNumber
 	# FieldList (0x1284)
 	.short	0x56                            # Record length
@@ -13236,7 +13239,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x1285                          # UDT: cvar_s
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x3ee                           # LineNumber
 	# Array (0x1287)
 	.short	0xe                             # Record length
@@ -13489,7 +13492,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x128c                          # UDT: globalvars_t
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x785                           # LineNumber
 	# Struct (0x128E)
 	.short	0x3a                            # Record length
@@ -13683,7 +13686,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x12a1                          # UDT: metamod_funcs_t
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x6cc                           # LineNumber
 	# Struct (0x12A3)
 	.short	0x36                            # Record length
@@ -13745,7 +13748,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x12a5                          # UDT: <unnamed-tag>
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x3da                           # LineNumber
 	# FieldList (0x12A7)
 	.short	0xae                            # Record length
@@ -13829,7 +13832,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x12a8                          # UDT: plugin_info_t
-	.long	0x107f                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\engine.h
+	.long	0x107f                          # SourceFile: C:\Github\CS-EBOT\include\engine.h
 	.long	0x6de                           # LineNumber
 	# Struct (0x12AA)
 	.short	0x36                            # Record length
@@ -13895,7 +13898,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x12ad                          # UDT: WeaponSelect
-	.long	0x1067                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\core.h
+	.long	0x1067                          # SourceFile: C:\Github\CS-EBOT\include\core.h
 	.long	0x181                           # LineNumber
 	# Struct (0x12AF)
 	.short	0x2e                            # Record length
@@ -14010,7 +14013,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x12b4                          # UDT: FireDelay
-	.long	0x1067                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\core.h
+	.long	0x1067                          # SourceFile: C:\Github\CS-EBOT\include\core.h
 	.long	0x188                           # LineNumber
 	# Array (0x12B6)
 	.short	0xe                             # Record length
@@ -14064,7 +14067,7 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x12b8                          # UDT: Team
-	.long	0x1067                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\core.h
+	.long	0x1067                          # SourceFile: C:\Github\CS-EBOT\include\core.h
 	.long	0x54                            # LineNumber
 	# FieldList (0x12BA)
 	.short	0x6a                            # Record length
@@ -14098,14 +14101,13 @@ Ltmp631:
 	.short	0xe                             # Record length
 	.short	0x1606                          # Record kind: LF_UDT_SRC_LINE
 	.long	0x12bb                          # UDT: EnemyEntityTarget
-	.long	0x105c                          # SourceFile: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\include\globals.h
+	.long	0x105c                          # SourceFile: C:\Github\CS-EBOT\include\globals.h
 	.long	0x3b                            # LineNumber
 	# StringId (0x12BD)
-	.short	0x56                            # Record length
+	.short	0x22                            # Record length
 	.short	0x1605                          # Record kind: LF_STRING_ID
 	.long	0x0                             # Id
-	.asciz	"C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\project" # StringData
-	.byte	243
+	.asciz	"C:\\Github\\CS-EBOT\\project"  # StringData
 	.byte	242
 	.byte	241
 	# StringId (0x12BE)
@@ -14132,22 +14134,20 @@ Ltmp631:
 	.byte	242
 	.byte	241
 	# StringId (0x12C1)
-	.short	0xf72                           # Record length
+	.short	0xf02                           # Record length
 	.short	0x1605                          # Record kind: LF_STRING_ID
 	.long	0x0                             # Id
-	.asciz	"\"-cc1\" \"-triple\" \"i686-pc-windows-msvc19.52.37032\" \"-O0\" \"-S\" \"-disable-free\" \"-clear-ast-before-backend\" \"-disable-llvm-verifier\" \"-discard-value-names\" \"-mrelocation-model\" \"static\" \"-mframe-pointer=all\" \"-relaxed-aliasing\" \"-menable-no-infs\" \"-menable-no-nans\" \"-fapprox-func\" \"-funsafe-math-optimizations\" \"-fno-signed-zeros\" \"-mreassociate\" \"-freciprocal-math\" \"-ffp-contract=fast\" \"-fno-rounding-math\" \"-ffp-exception-behavior=ignore\" \"-ffast-math\" \"-ffinite-math-only\" \"-complex-range=basic\" \"-mconstructor-aliases\" \"-fms-volatile\" \"-target-cpu\" \"pentium4\" \"-mllvm\" \"-x86-asm-syntax=intel\" \"-tune-cpu\" \"generic\" \"-D_DEBUG\" \"-D_MT\" \"-flto-visibility-public-std\" \"--dependent-lib=libcmtd\" \"--dependent-lib=oldnames\" \"-fdefault-calling-conv=cdecl\" \"-fdiagnostics-format\" \"msvc\" \"-gno-column-info\" \"-gcodeview\" \"-debug-info-kind=constructor\" \"-fdebug-compilation-dir=C:\\\\Github\\\\cs1.6-source\\\\Main Source\\\\Base\\\\compiled\\\\CS-EBOT-E-BOT.1.16k\\\\project\" \"-fcoverage-compilation-dir=C:\\\\Github\\\\cs1.6-source\\\\Main Source\\\\Base\\\\compiled\\\\CS-EBOT-E-BOT.1.16k\\\\project\" \"-resource-dir\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\Llvm\\\\x64\\\\lib\\\\clang\\\\22\" \"-include-pch\" \".\\\\ebot_debug\\\\inf\\\\ebot.pch\" \"-pch-through-header=core.h\" \"-I\" \".\\\\\" \"-I\" \"..\\\\\" \"-I\" \"..\\\\include\" \"-D\" \"WIN32\" \"-D\" \"_WINDLL\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\Llvm\\\\x64\\\\lib\\\\clang\\\\22\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\Llvm\\\\x64\\\\lib\\\\clang\\\\22\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025\\\\atlmfc\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Auxiliary\\\\VS\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\ucrt\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Auxiliary\\\\VS\\\\UnitTest\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\um\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\shared\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\winrt\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\cppwinrt\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\NETFXSDK\\\\4.8\\\\Include\\\\um\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025\\\\atlmfc\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Auxiliary\\\\VS\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\ucrt\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Auxiliary\\\\VS\\\\UnitTest\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\um\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\shared\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\winrt\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\cppwinrt\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\NETFXSDK\\\\4.8\\\\Include\\\\um\" \"-Wno-error\" \"-w\" \"-fdeprecated-macro\" \"-ferror-limit\" \"19\" \"-fno-use-cxa-atexit\" \"-fms-extensions\" \"-fms-compatibility\" \"-fms-compatibility-version=19.52.37032\" \"-std=c++17\" \"-fskip-odr-check-in-gmf\" \"-fdelayed-template-parsing\" \"-fno-caret-diagnostics\" \"-faddrsig\" \"-x\" \"c++\" \"..\\\\source\\\\globals.cpp\"" # StringData
-	.byte	243
-	.byte	242
+	.asciz	"\"-cc1\" \"-triple\" \"i686-pc-windows-msvc19.52.37032\" \"-O0\" \"-S\" \"-disable-free\" \"-clear-ast-before-backend\" \"-disable-llvm-verifier\" \"-discard-value-names\" \"-mrelocation-model\" \"static\" \"-mframe-pointer=all\" \"-relaxed-aliasing\" \"-menable-no-infs\" \"-menable-no-nans\" \"-fapprox-func\" \"-funsafe-math-optimizations\" \"-fno-signed-zeros\" \"-mreassociate\" \"-freciprocal-math\" \"-ffp-contract=fast\" \"-fno-rounding-math\" \"-ffp-exception-behavior=ignore\" \"-ffast-math\" \"-ffinite-math-only\" \"-complex-range=basic\" \"-mconstructor-aliases\" \"-fms-volatile\" \"-target-cpu\" \"pentium4\" \"-mllvm\" \"-x86-asm-syntax=intel\" \"-tune-cpu\" \"generic\" \"-D_DEBUG\" \"-D_MT\" \"-flto-visibility-public-std\" \"--dependent-lib=libcmtd\" \"--dependent-lib=oldnames\" \"-fdefault-calling-conv=cdecl\" \"-fdiagnostics-format\" \"msvc\" \"-gno-column-info\" \"-gcodeview\" \"-debug-info-kind=constructor\" \"-fdebug-compilation-dir=C:\\\\Github\\\\CS-EBOT\\\\project\" \"-fcoverage-compilation-dir=C:\\\\Github\\\\CS-EBOT\\\\project\" \"-resource-dir\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\Llvm\\\\x64\\\\lib\\\\clang\\\\22\" \"-include-pch\" \".\\\\ebot_debug\\\\inf\\\\ebot.pch\" \"-pch-through-header=core.h\" \"-I\" \".\\\\\" \"-I\" \"..\\\\\" \"-I\" \"..\\\\include\" \"-D\" \"WIN32\" \"-D\" \"_WINDLL\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\Llvm\\\\x64\\\\lib\\\\clang\\\\22\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\Llvm\\\\x64\\\\lib\\\\clang\\\\22\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025\\\\atlmfc\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Auxiliary\\\\VS\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\ucrt\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Auxiliary\\\\VS\\\\UnitTest\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\um\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\shared\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\winrt\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\cppwinrt\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\NETFXSDK\\\\4.8\\\\Include\\\\um\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025\\\\atlmfc\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Auxiliary\\\\VS\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\ucrt\" \"-internal-isystem\" \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Community\\\\VC\\\\Auxiliary\\\\VS\\\\UnitTest\\\\include\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\um\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\shared\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\winrt\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\10\\\\Include\\\\10.0.26100.0\\\\cppwinrt\" \"-internal-isystem\" \"C:\\\\Program Files (x86)\\\\Windows Kits\\\\NETFXSDK\\\\4.8\\\\Include\\\\um\" \"-Wno-error\" \"-w\" \"-fdeprecated-macro\" \"-ferror-limit\" \"19\" \"-fno-use-cxa-atexit\" \"-fms-extensions\" \"-fms-compatibility\" \"-fms-compatibility-version=19.52.37032\" \"-std=c++17\" \"-fskip-odr-check-in-gmf\" \"-fdelayed-template-parsing\" \"-fno-caret-diagnostics\" \"-faddrsig\" \"-x\" \"c++\" \"..\\\\source\\\\globals.cpp\"" # StringData
 	.byte	241
 	# BuildInfo (0x12C2)
 	.short	0x1a                            # Record length
 	.short	0x1603                          # Record kind: LF_BUILDINFO
 	.short	0x5                             # NumArgs
-	.long	0x12bd                          # Argument: C:\Github\cs1.6-source\Main Source\Base\compiled\CS-EBOT-E-BOT.1.16k\project
+	.long	0x12bd                          # Argument: C:\Github\CS-EBOT\project
 	.long	0x12c0                          # Argument: C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\Llvm\x64\bin\clang-cl.exe
 	.long	0x12be                          # Argument: ..\source\globals.cpp
 	.long	0x12bf                          # Argument
-	.long	0x12c1                          # Argument: "-cc1" "-triple" "i686-pc-windows-msvc19.52.37032" "-O0" "-S" "-disable-free" "-clear-ast-before-backend" "-disable-llvm-verifier" "-discard-value-names" "-mrelocation-model" "static" "-mframe-pointer=all" "-relaxed-aliasing" "-menable-no-infs" "-menable-no-nans" "-fapprox-func" "-funsafe-math-optimizations" "-fno-signed-zeros" "-mreassociate" "-freciprocal-math" "-ffp-contract=fast" "-fno-rounding-math" "-ffp-exception-behavior=ignore" "-ffast-math" "-ffinite-math-only" "-complex-range=basic" "-mconstructor-aliases" "-fms-volatile" "-target-cpu" "pentium4" "-mllvm" "-x86-asm-syntax=intel" "-tune-cpu" "generic" "-D_DEBUG" "-D_MT" "-flto-visibility-public-std" "--dependent-lib=libcmtd" "--dependent-lib=oldnames" "-fdefault-calling-conv=cdecl" "-fdiagnostics-format" "msvc" "-gno-column-info" "-gcodeview" "-debug-info-kind=constructor" "-fdebug-compilation-dir=C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\project" "-fcoverage-compilation-dir=C:\\Github\\cs1.6-source\\Main Source\\Base\\compiled\\CS-EBOT-E-BOT.1.16k\\project" "-resource-dir" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\x64\\lib\\clang\\22" "-include-pch" ".\\ebot_debug\\inf\\ebot.pch" "-pch-through-header=core.h" "-I" ".\\" "-I" "..\\" "-I" "..\\include" "-D" "WIN32" "-D" "_WINDLL" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\x64\\lib\\clang\\22\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\x64\\lib\\clang\\22\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\atlmfc\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\VS\\include" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\VS\\UnitTest\\include" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\winrt" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\cppwinrt" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\NETFXSDK\\4.8\\Include\\um" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\atlmfc\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\VS\\include" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\VS\\UnitTest\\include" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\winrt" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\cppwinrt" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\NETFXSDK\\4.8\\Include\\um" "-Wno-error" "-w" "-fdeprecated-macro" "-ferror-limit" "19" "-fno-use-cxa-atexit" "-fms-extensions" "-fms-compatibility" "-fms-compatibility-version=19.52.37032" "-std=c++17" "-fskip-odr-check-in-gmf" "-fdelayed-template-parsing" "-fno-caret-diagnostics" "-faddrsig" "-x" "c++" "..\\source\\globals.cpp"
+	.long	0x12c1                          # Argument: "-cc1" "-triple" "i686-pc-windows-msvc19.52.37032" "-O0" "-S" "-disable-free" "-clear-ast-before-backend" "-disable-llvm-verifier" "-discard-value-names" "-mrelocation-model" "static" "-mframe-pointer=all" "-relaxed-aliasing" "-menable-no-infs" "-menable-no-nans" "-fapprox-func" "-funsafe-math-optimizations" "-fno-signed-zeros" "-mreassociate" "-freciprocal-math" "-ffp-contract=fast" "-fno-rounding-math" "-ffp-exception-behavior=ignore" "-ffast-math" "-ffinite-math-only" "-complex-range=basic" "-mconstructor-aliases" "-fms-volatile" "-target-cpu" "pentium4" "-mllvm" "-x86-asm-syntax=intel" "-tune-cpu" "generic" "-D_DEBUG" "-D_MT" "-flto-visibility-public-std" "--dependent-lib=libcmtd" "--dependent-lib=oldnames" "-fdefault-calling-conv=cdecl" "-fdiagnostics-format" "msvc" "-gno-column-info" "-gcodeview" "-debug-info-kind=constructor" "-fdebug-compilation-dir=C:\\Github\\CS-EBOT\\project" "-fcoverage-compilation-dir=C:\\Github\\CS-EBOT\\project" "-resource-dir" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\x64\\lib\\clang\\22" "-include-pch" ".\\ebot_debug\\inf\\ebot.pch" "-pch-through-header=core.h" "-I" ".\\" "-I" "..\\" "-I" "..\\include" "-D" "WIN32" "-D" "_WINDLL" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\x64\\lib\\clang\\22\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\Llvm\\x64\\lib\\clang\\22\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\atlmfc\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\VS\\include" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\VS\\UnitTest\\include" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\winrt" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\cppwinrt" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\NETFXSDK\\4.8\\Include\\um" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\atlmfc\\include" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\VS\\include" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\ucrt" "-internal-isystem" "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Auxiliary\\VS\\UnitTest\\include" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\um" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\shared" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\winrt" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\cppwinrt" "-internal-isystem" "C:\\Program Files (x86)\\Windows Kits\\NETFXSDK\\4.8\\Include\\um" "-Wno-error" "-w" "-fdeprecated-macro" "-ferror-limit" "19" "-fno-use-cxa-atexit" "-fms-extensions" "-fms-compatibility" "-fms-compatibility-version=19.52.37032" "-std=c++17" "-fskip-odr-check-in-gmf" "-fdelayed-template-parsing" "-fno-caret-diagnostics" "-faddrsig" "-x" "c++" "..\\source\\globals.cpp"
 	.byte	242
 	.byte	241
 	.addrsig
