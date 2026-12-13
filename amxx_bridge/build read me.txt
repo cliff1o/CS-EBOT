@@ -1,0 +1,13 @@
+Use CMD
+
+C:\Github\CS-EBOT\amxx_bridge>call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars32.bat"
+**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.13.0
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+[vcvarsall.bat] Environment initialized for: 'x86'
+
+C:\Github\CS-EBOT\amxx_bridge>where cl
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx86\x86\cl.exe
+
+C:\Github\CS-EBOT\amxx_bridge>build_windows.bat

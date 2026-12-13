@@ -9,12 +9,17 @@ permissions:
 
 jobs:
   windows:
-    name: Windows-x86
+    name: Windows-x86 / ${{ matrix.component }}
     runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [ebot, amxx-bridge]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           submodules: recursive
 
       - name: Setup MSVC x86
@@ -22,39 +27,111 @@ jobs:
         with:
           arch: x86
 
-      - name: Build EBot and Bridge
-        shell: cmd
-        run: call build_takeover_windows.bat
+      - name: Setup MSBuild
+        if: matrix.component == 'ebot'
+        uses: microsoft/setup-msbuild@v2
 
-      - name: Verify x86 binaries and takeover exports
+      - name: Apply known Windows compatibility fixes
+        if: matrix.component == 'ebot'
         shell: pwsh
         run: |
-          $files = @('project/build_win/ebot.dll', 'amxx_bridge/build_win/ebot_bridge_amxx.dll')
-          foreach ($file in $files) {
-            if (!(Test-Path $file)) { throw "Missing: $file" }
-            $headers = dumpbin /headers $file | Out-String
-            if ($LASTEXITCODE -ne 0 -or $headers -notmatch '14C machine \(x86\)') { throw "Not x86: $file" }
-          }
-          $exports = dumpbin /exports $files[0] | Out-String
-          if ($LASTEXITCODE -ne 0) { throw 'dumpbin failed' }
-          foreach ($symbol in @('Version','Start','Stop','Active','Pause','MoveTo','GetCommand','GetStatus')) {
-            if ($exports -notmatch "Amxx_EBotTakeover$symbol\b") { throw "Missing takeover export: $symbol" }
+          $ErrorActionPreference = 'Stop'
+          # Only repair the known v0.5 variable if the original source is still present.
+          $source = (Resolve-Path 'source/control.cpp').Path
+          $code = [IO.File]::ReadAllText($source)
+          if ($code -match '\bconst\s+bool\s+near\s*=') {
+            $count = [regex]::Matches($code, '\bnear\b').Count
+            if ($count -ne 4) { throw "Unexpected near references ($count); commit the corrected control.cpp first." }
+            $code = [regex]::Replace($code, '\bnear\b', 'enemyInMeleeRange')
+            [IO.File]::WriteAllText($source, $code)
+            Write-Host 'Applied known Windows near macro fix.'
           }
 
-      - name: Upload Windows artifacts
+          # Override inherited ALLOWISOLATION metadata with an empty value.
+          # This is a temporary CI checkout modification, not a repository commit.
+          $project = (Resolve-Path 'project/ebot.vcxproj').Path
+          $xml = New-Object System.Xml.XmlDocument
+          $xml.PreserveWhitespace = $true
+          $xml.Load($project)
+          $ns = $xml.DocumentElement.NamespaceURI
+          $mgr = New-Object System.Xml.XmlNamespaceManager($xml.NameTable)
+          $mgr.AddNamespace('m', $ns)
+          foreach ($node in $xml.SelectNodes('//m:Link/m:AllowIsolation', $mgr)) {
+            $node.InnerText = ''
+          }
+          $group = $xml.CreateElement('ItemDefinitionGroup', $ns)
+          $group.SetAttribute('Condition', "'`$(Configuration)|`$(Platform)'=='EBOT_Release|Win32'")
+          $link = $xml.CreateElement('Link', $ns)
+          [void]$link.AppendChild($xml.CreateElement('AllowIsolation', $ns))
+          [void]$group.AppendChild($link)
+          [void]$xml.DocumentElement.AppendChild($group)
+          $xml.Save($project)
+          Write-Host 'Applied empty AllowIsolation override for Release.'
+
+      - name: Build EBot (MSVC v143 / Win32 Release)
+        if: matrix.component == 'ebot'
+        shell: pwsh
+        run: |
+          msbuild project/ebot.vcxproj /t:Rebuild /m /p:Configuration=EBOT_Release /p:Platform=Win32 /p:PlatformToolset=v143 /v:normal /bl:ebot-windows.binlog
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build AMXX Bridge (x86)
+        if: matrix.component == 'amxx-bridge'
+        shell: cmd
+        working-directory: amxx_bridge
+        run: call build_windows.bat
+
+      - name: Verify Windows DLL and stage artifact
+        shell: pwsh
+        env:
+          COMPONENT: ${{ matrix.component }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:COMPONENT -eq 'ebot') {
+            $file = 'project/build_win/ebot.dll'
+            $symbols = @('Version','Start','Stop','Active','Pause','MoveTo','GetCommand','GetStatus') | ForEach-Object { "Amxx_EBotTakeover$_" }
+          } else {
+            $file = 'amxx_bridge/build_win/ebot_bridge_amxx.dll'
+            $symbols = @('AMXX_Query', 'AMXX_Attach')
+          }
+          if (!(Test-Path -LiteralPath $file -PathType Leaf) -or (Get-Item -LiteralPath $file).Length -eq 0) { throw "Missing or empty DLL: $file" }
+          $headers = dumpbin /headers $file | Out-String
+          if ($LASTEXITCODE -ne 0 -or $headers -notmatch '(?im)^\s*14C\s+machine\b') { throw "Not an x86 DLL: $file" }
+          $exports = dumpbin /exports $file | Out-String
+          if ($LASTEXITCODE -ne 0) { throw "dumpbin failed: $file" }
+          foreach ($symbol in $symbols) {
+            if ($exports -notmatch ('(?m)\s' + [regex]::Escape($symbol) + '(?:\s|$)')) { throw "Missing export: $symbol" }
+          }
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item -LiteralPath $file -Destination dist/
+          if ($env:COMPONENT -eq 'amxx-bridge') {
+            Copy-Item amxx_bridge/include/ebot_bridge.inc dist/
+            if (Test-Path legend_takeover) { Copy-Item legend_takeover dist/ -Recurse }
+          }
+          Get-ChildItem dist -Recurse
+
+      - name: Upload Windows artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ebot-windows-x86
+          name: ${{ matrix.component }}-windows-x86
+          path: dist/
           if-no-files-found: error
-          path: |
-            project/build_win/ebot.dll
-            amxx_bridge/build_win/ebot_bridge_amxx.dll
-            amxx_bridge/include/ebot_bridge.inc
-            legend_takeover/
+
+      - name: Upload EBot MSBuild diagnostic log on failure
+        if: failure() && matrix.component == 'ebot'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ebot-windows-build-log
+          path: ebot-windows.binlog
+          if-no-files-found: ignore
 
   linux:
-    name: Linux-i386
+    name: Linux-i386 / ${{ matrix.component }}
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        component: [ebot, amxx-bridge]
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
@@ -68,14 +145,22 @@ jobs:
           sudo apt-get install -y build-essential clang lld cmake \
             gcc-multilib g++-multilib libc6-dev-i386
 
-      - name: Test 32-bit toolchains
+      - name: Test 32-bit compiler
+        env:
+          COMPONENT: ${{ matrix.component }}
         run: |
+          set -euo pipefail
           echo 'int main() { return 0; }' > /tmp/ebot-test.cpp
-          g++ -m32 /tmp/ebot-test.cpp -o /tmp/ebot-test-gcc
-          /usr/bin/clang++ -m32 -flto -fuse-ld=lld /tmp/ebot-test.cpp -o /tmp/ebot-test-clang
-          file /tmp/ebot-test-gcc /tmp/ebot-test-clang
+          if [[ "$COMPONENT" == ebot ]]; then
+            /usr/bin/clang++ -m32 -flto -fuse-ld=lld /tmp/ebot-test.cpp -o /tmp/ebot-test
+          else
+            g++ -m32 /tmp/ebot-test.cpp -o /tmp/ebot-test
+          fi
+          file /tmp/ebot-test
+          readelf -h /tmp/ebot-test | grep -E 'Class:.*ELF32'
 
       - name: Build EBot
+        if: matrix.component == 'ebot'
         run: |
           cmake -S project -B project/build \
             -DCMAKE_BUILD_TYPE=Release \
@@ -85,28 +170,43 @@ jobs:
           cmake --build project/build --parallel "$(nproc)"
 
       - name: Build AMXX Bridge
+        if: matrix.component == 'amxx-bridge'
         run: bash amxx_bridge/build_linux.sh
 
-      - name: Verify i386 binaries and takeover exports
+      - name: Verify Linux SO and stage artifact
+        env:
+          COMPONENT: ${{ matrix.component }}
         run: |
-          for f in project/build/ebot/ebot.so amxx_bridge/build/ebot_bridge_amxx_i386.so; do
-            test -s "$f"
-            file "$f"
-            readelf -h "$f" | grep -E 'Class:.*ELF32'
-            readelf -h "$f" | grep -E 'Machine:.*Intel 80386'
+          set -euo pipefail
+          if [[ "$COMPONENT" == ebot ]]; then
+            file_path=project/build/ebot/ebot.so
+            symbols=()
+            for suffix in Version Start Stop Active Pause MoveTo GetCommand GetStatus; do
+              symbols+=("Amxx_EBotTakeover${suffix}")
+            done
+          else
+            file_path=amxx_bridge/build/ebot_bridge_amxx_i386.so
+            symbols=(AMXX_Query AMXX_Attach)
+          fi
+          test -s "$file_path"
+          file "$file_path"
+          readelf -h "$file_path" | grep -E 'Class:.*ELF32'
+          readelf -h "$file_path" | grep -E 'Machine:.*Intel 80386'
+          nm -D --defined-only "$file_path" > /tmp/ebot-exports.txt
+          for symbol in "${symbols[@]}"; do
+            grep -E "[[:space:]]${symbol}$" /tmp/ebot-exports.txt
           done
-          nm -D --defined-only project/build/ebot/ebot.so > /tmp/ebot-exports.txt
-          for suffix in Version Start Stop Active Pause MoveTo GetCommand GetStatus; do
-            grep -E "[[:space:]]Amxx_EBotTakeover${suffix}$" /tmp/ebot-exports.txt
-          done
+          mkdir -p dist
+          cp "$file_path" dist/
+          if [[ "$COMPONENT" == amxx-bridge ]]; then
+            cp amxx_bridge/include/ebot_bridge.inc dist/
+            if [[ -d legend_takeover ]]; then cp -r legend_takeover dist/; fi
+          fi
+          ls -lR dist
 
-      - name: Upload Linux artifacts
+      - name: Upload Linux artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ebot-linux-i386
+          name: ${{ matrix.component }}-linux-i386
+          path: dist/
           if-no-files-found: error
-          path: |
-            project/build/ebot/ebot.so
-            amxx_bridge/build/ebot_bridge_amxx_i386.so
-            amxx_bridge/include/ebot_bridge.inc
-            legend_takeover/

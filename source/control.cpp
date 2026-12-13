@@ -49,11 +49,11 @@ BotControl::BotControl(void)
 // this is a bot manager class destructor, do not use engine->GetMaxClients() here !!
 BotControl::~BotControl(void)
 {
-    for (auto &controller : m_takeovers)
-    {
-        delete controller;
-        controller = nullptr;
-    }
+	for (auto& controller : m_takeovers)
+	{
+		delete controller;
+		controller = nullptr;
+	}
 	for (auto& bot : m_bots)
 	{
 		if (bot)
@@ -313,7 +313,7 @@ void BotControl::SlowFrameCheck(void)
 		if (!(client.flags & CFLAG_USED) || FNullEnt(client.ent))
 			continue;
 
-		if (client.index < 0 || m_bots[client.index])  
+		if (client.index < 0 || m_bots[client.index])
 			continue;
 
 		if (client.team != Team::Counter)
@@ -489,11 +489,11 @@ void BotControl::FillServer(int selection, const int personality, const int skil
 	const char teamDescs[6][12] =
 	{
 	   "",
-	   {"Terrorists"},
-	   {"CTs"},
+	   { "Terrorists" },
+	   { "CTs" },
 	   "",
 	   "",
-	   {"Random"},
+	   { "Random" },
 	};
 
 	const int toAdd = numToAdd == -1 ? (maxClients - (getRealPlayersNum + getBotsNum)) : numToAdd;
@@ -706,10 +706,10 @@ int BotControl::GetRealPlayersNum(void)
 		if (!(client.ent->v.flags & FL_CLIENT))
 			continue;
 
-		if (client.ent->v.flags & FL_FAKECLIENT) 
+		if (client.ent->v.flags & FL_FAKECLIENT)
 			continue;
 
-		if (m_bots[i]) 
+		if (m_bots[i])
 			continue;
 
 		if (client.ent->v.flags & FL_PROXY)
@@ -724,13 +724,13 @@ int BotControl::GetRealPlayersNum(void)
 // this function free all bots slots (used on server shutdown)
 void BotControl::Free(void)
 {
-    StopAllTakeovers();
-    if (!m_takeoverThinking)
-        for (auto &controller : m_takeovers)
-        {
-            delete controller;
-            controller = nullptr;
-        }
+	StopAllTakeovers();
+	if (!m_takeoverThinking)
+		for (auto& controller : m_takeovers)
+		{
+			delete controller;
+			controller = nullptr;
+		}
 	for (auto& bot : m_bots)
 	{
 		if (!bot)
@@ -865,9 +865,9 @@ Bot::Bot(edict_t* bot, const int skill, const int personality, const int team, c
 
 Bot::~Bot(void)
 {
-    m_navNode.Destroy();
-    if (m_takeover)
-        return; // no bot name/avatar ownership to release
+	m_navNode.Destroy();
+	if (m_takeover)
+		return; // no bot name/avatar ownership to release
 	const char* name = GetEntityName(m_myself);
 	if (IsNullString(name))
 		return;
@@ -901,8 +901,8 @@ Bot::~Bot(void)
 // this function initializes a bot after creation & at the start of each round & and at respawn
 void Bot::BotSpawned(void)
 {
-    if (m_takeover)
-        return; // normal fake-client respawn path is not valid for human players
+	if (m_takeover)
+		return; // normal fake-client respawn path is not valid for human players
 	if (pev)
 		pev->flags |= FL_FAKECLIENT; //because engine deletes this flag on some event
 
@@ -1016,8 +1016,8 @@ void Bot::BotSpawned(void)
 // base code courtesy of Lazy (from bots-united forums!)
 void Bot::Kill(void)
 {
-    if (m_takeover)
-        return; // original stuck timeout must never kill a human
+	if (m_takeover)
+		return; // original stuck timeout must never kill a human
 	edict_t* hurtEntity = g_engfuncs.pfnCreateNamedEntity(MAKE_STRING("trigger_hurt"));
 	if (FNullEnt(hurtEntity))
 		return;
@@ -1048,8 +1048,8 @@ void Bot::Kill(void)
 
 void Bot::Kick(void)
 {
-    if (m_takeover)
-        return;
+	if (m_takeover)
+		return;
 	const char* myName = GetEntityName(m_myself);
 	if (IsNullString(myName))
 		return;
@@ -1098,7 +1098,7 @@ void Bot::StartGame(void)
 		if (m_wantedTeam != 1 && m_wantedTeam != 2)
 			m_wantedTeam = 5;
 
-		if (m_wantedClass < 1 || m_wantedClass > (g_gameVersion & Game::CZero ? 5 : 4))
+		if (m_wantedClass < 1 || m_wantedClass >(g_gameVersion & Game::CZero ? 5 : 4))
 			m_wantedClass = crandomint(1, g_gameVersion & Game::CZero ? 5 : 4);
 
 		// select the team the bot wishes to join...
@@ -1110,7 +1110,7 @@ void Bot::StartGame(void)
 
 	if (m_startAction == CMENU_CLASS)
 	{
-		if (m_wantedClass < 1 || m_wantedClass > (g_gameVersion & Game::CZero ? 5 : 4))
+		if (m_wantedClass < 1 || m_wantedClass >(g_gameVersion & Game::CZero ? 5 : 4))
 			m_wantedClass = crandomint(1, g_gameVersion & Game::CZero ? 5 : 4);
 
 		g_fakeCommandTimer = 0.0f;
@@ -1124,378 +1124,378 @@ void Bot::StartGame(void)
 // -------------------------------------------------------------------------
 // Legend human takeover. Independent from bot quotas, menus, names and stats.
 // -------------------------------------------------------------------------
-static bool TakeoverPlayerAllowed(edict_t *ent)
+static bool TakeoverPlayerAllowed(edict_t* ent)
 {
-    return !FNullEnt(ent) && ent->pvPrivateData &&
-        (ent->v.flags & FL_CLIENT) && !(ent->v.flags & (FL_FAKECLIENT | FL_PROXY | FL_DORMANT)) &&
-        IsAlive(ent) && GetRealTeam(ent) == Team::Terrorist;
+	return !FNullEnt(ent) && ent->pvPrivateData &&
+		(ent->v.flags & FL_CLIENT) && !(ent->v.flags & (FL_FAKECLIENT | FL_PROXY | FL_DORMANT)) &&
+		IsAlive(ent) && GetRealTeam(ent) == Team::Terrorist;
 }
 
 static bool TakeoverGraphAllowed(void)
 {
-    return g_waypoint && g_numWaypoints > 0 && !g_waypointsChanged &&
-        !g_analyzewaypoints && !g_roundEnded;
+	return g_waypoint && g_numWaypoints > 0 && !g_waypointsChanged &&
+		!g_analyzewaypoints && !g_roundEnded;
 }
 
-Bot::Bot(edict_t *human)
+Bot::Bot(edict_t* human)
 {
-    m_takeover = true;
-    m_takeoverActive = true;
-    m_myself = human;
-    pev = &human->v;
-    m_index = ENTINDEX(human) - 1;
-    m_takeoverUserId = GETPLAYERUSERID(human);
-    m_isAlive = true;
-    m_notStarted = false;
-    m_team = Team::Terrorist;
-    m_isZombieBot = true;
-    m_personality = Personality::Rusher;
-    m_skill = 100;
-    m_difficulty = 4;
-    m_currentWeapon = Weapon::Knife;
-    m_senseChance = 100;
-    m_numSpawns = 1;
-    m_destOrigin = pev->origin;
-    m_takeoverView = pev->v_angle;
-    m_moveAngles = m_takeoverView;
-    m_takeoverView.z = 0.0f;
-    const float now = engine->GetTime();
-    m_frameDelay = now - 0.1f;
-    m_aimInterval = now - 0.025f;
-    m_msecInterval = now;
-    m_frameInterval = 0.1f;
-    m_pathInterval = 0.025f;
-    m_currentProcessTime = now + 999999.0f;
-    m_slowThinkTimer = now;
-    m_baseUpdate = now - 0.001f;
-    ResetStuck();
-    FindWaypoint();
+	m_takeover = true;
+	m_takeoverActive = true;
+	m_myself = human;
+	pev = &human->v;
+	m_index = ENTINDEX(human) - 1;
+	m_takeoverUserId = GETPLAYERUSERID(human);
+	m_isAlive = true;
+	m_notStarted = false;
+	m_team = Team::Terrorist;
+	m_isZombieBot = true;
+	m_personality = Personality::Rusher;
+	m_skill = 100;
+	m_difficulty = 4;
+	m_currentWeapon = Weapon::Knife;
+	m_senseChance = 100;
+	m_numSpawns = 1;
+	m_destOrigin = pev->origin;
+	m_takeoverView = pev->v_angle;
+	m_moveAngles = m_takeoverView;
+	m_takeoverView.z = 0.0f;
+	const float now = engine->GetTime();
+	m_frameDelay = now - 0.1f;
+	m_aimInterval = now - 0.025f;
+	m_msecInterval = now;
+	m_frameInterval = 0.1f;
+	m_pathInterval = 0.025f;
+	m_currentProcessTime = now + 999999.0f;
+	m_slowThinkTimer = now;
+	m_baseUpdate = now - 0.001f;
+	ResetStuck();
+	FindWaypoint();
 }
 
-Bot *BotControl::GetTakeover(int index)
+Bot* BotControl::GetTakeover(int index)
 {
-    if (index < 0 || index >= 32 || index >= engine->GetMaxClients())
-        return nullptr;
-    Bot *bot = m_takeovers[index];
-    if (!bot || !bot->m_takeoverActive)
-        return nullptr;
-    edict_t *ent = INDEXENT(index + 1);
-    if (ent != bot->m_myself || !TakeoverPlayerAllowed(ent) ||
-        GETPLAYERUSERID(ent) != bot->m_takeoverUserId || !TakeoverGraphAllowed())
-    {
-        bot->m_takeoverActive = false;
-        return nullptr;
-    }
-    return bot;
+	if (index < 0 || index >= 32 || index >= engine->GetMaxClients())
+		return nullptr;
+	Bot* bot = m_takeovers[index];
+	if (!bot || !bot->m_takeoverActive)
+		return nullptr;
+	edict_t* ent = INDEXENT(index + 1);
+	if (ent != bot->m_myself || !TakeoverPlayerAllowed(ent) ||
+		GETPLAYERUSERID(ent) != bot->m_takeoverUserId || !TakeoverGraphAllowed())
+	{
+		bot->m_takeoverActive = false;
+		return nullptr;
+	}
+	return bot;
 }
 
 bool BotControl::StartTakeover(int index)
 {
-    if (index < 0 || index >= 32 || index >= engine->GetMaxClients() ||
-        m_takeoverThinking || m_bots[index] || !TakeoverGraphAllowed())
-        return false;
-    if (GetTakeover(index))
-        return true;
-    edict_t *ent = INDEXENT(index + 1);
-    if (!TakeoverPlayerAllowed(ent) || GETPLAYERUSERID(ent) <= 0 ||
-        (ent->v.flags & FL_FROZEN))
-        return false;
-    delete m_takeovers[index];
-    m_takeovers[index] = new(std::nothrow) Bot(ent);
-    return m_takeovers[index] != nullptr;
+	if (index < 0 || index >= 32 || index >= engine->GetMaxClients() ||
+		m_takeoverThinking || m_bots[index] || !TakeoverGraphAllowed())
+		return false;
+	if (GetTakeover(index))
+		return true;
+	edict_t* ent = INDEXENT(index + 1);
+	if (!TakeoverPlayerAllowed(ent) || GETPLAYERUSERID(ent) <= 0 ||
+		(ent->v.flags & FL_FROZEN))
+		return false;
+	delete m_takeovers[index];
+	m_takeovers[index] = new(std::nothrow) Bot(ent);
+	return m_takeovers[index] != nullptr;
 }
 
 void BotControl::StopTakeover(int index)
 {
-    if (index >= 0 && index < 32 && m_takeovers[index])
-    {
-        // A game callback may call Stop while native navigation is on-stack.
-        // Invalidate immediately, but defer destruction until outside that tick.
-        m_takeovers[index]->m_takeoverActive = false;
-        m_takeovers[index]->m_takeoverCommandReady = false;
-    }
+	if (index >= 0 && index < 32 && m_takeovers[index])
+	{
+		// A game callback may call Stop while native navigation is on-stack.
+		// Invalidate immediately, but defer destruction until outside that tick.
+		m_takeovers[index]->m_takeoverActive = false;
+		m_takeovers[index]->m_takeoverCommandReady = false;
+	}
 }
 
 void BotControl::StopAllTakeovers(void)
 {
-    for (int i = 0; i < 32; ++i)
-        StopTakeover(i);
+	for (int i = 0; i < 32; ++i)
+		StopTakeover(i);
 }
 
 void BotControl::ThinkTakeovers(void)
 {
-    const float now = engine->GetTime();
-    m_takeoverThinking = true;
-    for (int i = 0; i < 32; ++i)
-    {
-        Bot *bot = GetTakeover(i);
-        if (!bot)
-        {
-            delete m_takeovers[i];
-            m_takeovers[i] = nullptr;
-            continue;
-        }
-        if (bot->m_takeoverPauseUntil > now || (bot->pev->flags & FL_FROZEN))
-        {
-            bot->m_takeoverCommandReady = false;
-            bot->m_frameDelay = now;
-            bot->m_aimInterval = now;
-            bot->m_msecInterval = now;
-            bot->m_baseUpdate = now - 0.001f;
-            continue;
-        }
-        if (bot->m_updateTimer >= now)
-            continue;
-        bot->m_updateTimer = now + 0.025f; // same cadence as the original bot manager
-        // Think against the current human entvars, but do not overwrite the last
-        // processed usercmd's buttons/impulse or physical player view here.
-        // The AMXX transport applies the computed command in FM_CmdStart.
-        const int buttons = bot->pev->buttons;
-        const int impulse = bot->pev->impulse;
-        const Vector view = bot->pev->v_angle;
-        const Vector body = bot->pev->angles;
-        bot->pev->v_angle = bot->m_takeoverView;
-        bot->pev->angles.x = -bot->m_takeoverView.x / 3.0f;
-        bot->pev->angles.y = bot->m_takeoverView.y;
-        bot->BaseUpdate();
-        if (GetTakeover(i) == bot)
-        {
-            bot->pev->buttons = buttons;
-            bot->pev->impulse = impulse;
-            bot->pev->v_angle = view;
-            bot->pev->angles = body;
-        }
-    }
-    m_takeoverThinking = false;
+	const float now = engine->GetTime();
+	m_takeoverThinking = true;
+	for (int i = 0; i < 32; ++i)
+	{
+		Bot* bot = GetTakeover(i);
+		if (!bot)
+		{
+			delete m_takeovers[i];
+			m_takeovers[i] = nullptr;
+			continue;
+		}
+		if (bot->m_takeoverPauseUntil > now || (bot->pev->flags & FL_FROZEN))
+		{
+			bot->m_takeoverCommandReady = false;
+			bot->m_frameDelay = now;
+			bot->m_aimInterval = now;
+			bot->m_msecInterval = now;
+			bot->m_baseUpdate = now - 0.001f;
+			continue;
+		}
+		if (bot->m_updateTimer >= now)
+			continue;
+		bot->m_updateTimer = now + 0.025f; // same cadence as the original bot manager
+		// Think against the current human entvars, but do not overwrite the last
+		// processed usercmd's buttons/impulse or physical player view here.
+		// The AMXX transport applies the computed command in FM_CmdStart.
+		const int buttons = bot->pev->buttons;
+		const int impulse = bot->pev->impulse;
+		const Vector view = bot->pev->v_angle;
+		const Vector body = bot->pev->angles;
+		bot->pev->v_angle = bot->m_takeoverView;
+		bot->pev->angles.x = -bot->m_takeoverView.x / 3.0f;
+		bot->pev->angles.y = bot->m_takeoverView.y;
+		bot->BaseUpdate();
+		if (GetTakeover(i) == bot)
+		{
+			bot->pev->buttons = buttons;
+			bot->pev->impulse = impulse;
+			bot->pev->v_angle = view;
+			bot->pev->angles = body;
+		}
+	}
+	m_takeoverThinking = false;
 }
 
-static bool TakeoverEnemyAllowed(Bot *bot, edict_t *ent)
+static bool TakeoverEnemyAllowed(Bot* bot, edict_t* ent)
 {
-    if (FNullEnt(ent) || !ent->pvPrivateData || !IsValidPlayer(ent) ||
-        !IsAlive(ent) || (ent->v.flags & (FL_NOTARGET | FL_DORMANT)) ||
-        GetRealTeam(ent) != Team::Counter)
-        return false;
-    const int index = ENTINDEX(ent);
-    return index >= 1 && index <= 32 && !g_clients[index - 1].ignore &&
-        !bot->IsEnemyInvincible(ent) && !bot->IsEnemyHidden(ent);
+	if (FNullEnt(ent) || !ent->pvPrivateData || !IsValidPlayer(ent) ||
+		!IsAlive(ent) || (ent->v.flags & (FL_NOTARGET | FL_DORMANT)) ||
+		GetRealTeam(ent) != Team::Counter)
+		return false;
+	const int index = ENTINDEX(ent);
+	return index >= 1 && index <= 32 && !g_clients[index - 1].ignore &&
+		!bot->IsEnemyInvincible(ent) && !bot->IsEnemyHidden(ent);
 }
 
 void Bot::TakeoverDecision(void)
 {
-    const float now = engine->GetTime();
-    if (m_takeoverMoveUntil > now && !IsOnLadder() && !m_waitForLanding && !m_doubleJumpPending &&
-        m_liftState == LiftState::None)
-    {
-        if ((pev->origin - m_takeoverMoveTarget).GetLengthSquared() > squaredf(24.0f))
-        {
-            m_navNode.Clear();
-            m_navNode.Stop();
-            m_takeoverRequestedGoal = -1;
-            m_hasEnemiesNear = false;
-            m_hasEntitiesNear = false;
-            m_isEnemyReachable = false;
-            m_destOrigin = m_takeoverMoveTarget;
-            MoveTo(m_destOrigin);
-            LookAt(m_destOrigin + pev->view_ofs);
-            return;
-        }
-        m_takeoverMoveUntil = 0.0f;
-    }
-    if (m_stuckTime > 8.0f && !IsOnLadder() && IsOnFloor() && !m_waitForLanding)
-    {
-        if (TakeoverEnemyAllowed(this, m_nearestEnemy))
-            m_takeoverSkipUntil[ENTINDEX(m_nearestEnemy)] = now + 3.0f;
-        m_nearestEnemy = nullptr;
-        m_navNode.Clear();
-        m_takeoverRequestedGoal = -1;
-        m_takeoverPathTime = 0.0f;
-        m_takeoverPathFailures = 0;
-        ResetStuck();
-    }
-    const bool validEnemy = TakeoverEnemyAllowed(this, m_nearestEnemy);
-    if (!validEnemy || now >= m_takeoverTargetTime)
-    {
-        m_takeoverTargetTime = now + 0.25f;
-        edict_t *best = nullptr;
-        float bestCost = 1.0e20f;
-        m_nearestFriend = nullptr;
-        m_hasFriendsNear = false;
-        m_friendDistance = 999999.0f;
-        m_numFriendsNear = 0;
-        m_numEnemiesLeft = 0;
-        m_numFriendsLeft = 0;
-        const int count = cmin(engine->GetMaxClients(), 32);
-        for (int i = 1; i <= count; ++i)
-        {
-            edict_t *ent = INDEXENT(i);
-            if (FNullEnt(ent) || ent == m_myself || !ent->pvPrivateData || !IsValidPlayer(ent) || !IsAlive(ent))
-                continue;
-            const float distance = (pev->origin - ent->v.origin).GetLength();
-            if (GetRealTeam(ent) == Team::Terrorist)
-            {
-                ++m_numFriendsLeft;
-                if (distance < 160.0f)
-                {
-                    ++m_numFriendsNear;
-                    if (distance < m_friendDistance)
-                    {
-                        m_friendDistance = distance;
-                        m_nearestFriend = ent;
-                        m_hasFriendsNear = true;
-                    }
-                }
-                continue;
-            }
-            if (!TakeoverEnemyAllowed(this, ent))
-                continue;
-            ++m_numEnemiesLeft;
-            if (m_takeoverSkipUntil[i] > now)
-                continue;
-            float cost = distance;
-            const int16_t goal = g_clients[i - 1].wp;
-            if (g_isMatrixReady && IsValidWaypoint(m_currentWaypointIndex) && IsValidWaypoint(goal))
-            {
-                const int matrixDistance = g_waypoint->m_distMatrix.Get()[m_currentWaypointIndex * g_numWaypoints + goal];
-                if (matrixDistance >= 0 && matrixDistance < 32767)
-                    cost = static_cast<float>(matrixDistance) + distance * 0.05f;
-                else
-                    cost += 32767.0f;
-            }
-            if (ent == m_nearestEnemy)
-                cost *= 0.75f; // prevent constantly changing targets at junctions
-            if (cost < bestCost)
-            {
-                bestCost = cost;
-                best = ent;
-            }
-        }
-        if (best != m_nearestEnemy)
-        {
-            m_nearestEnemy = best;
-            m_takeoverRequestedGoal = -1;
-            m_takeoverPathFailures = 0;
-            m_takeoverPathTime = 0.0f;
-            // Keep a ladder/jump traversal intact until safely grounded.
-            if (!IsOnLadder() && IsOnFloor() && !m_waitForLanding)
-                m_navNode.Clear();
-        }
-    }
+	const float now = engine->GetTime();
+	if (m_takeoverMoveUntil > now && !IsOnLadder() && !m_waitForLanding && !m_doubleJumpPending &&
+		m_liftState == LiftState::None)
+	{
+		if ((pev->origin - m_takeoverMoveTarget).GetLengthSquared() > squaredf(24.0f))
+		{
+			m_navNode.Clear();
+			m_navNode.Stop();
+			m_takeoverRequestedGoal = -1;
+			m_hasEnemiesNear = false;
+			m_hasEntitiesNear = false;
+			m_isEnemyReachable = false;
+			m_destOrigin = m_takeoverMoveTarget;
+			MoveTo(m_destOrigin);
+			LookAt(m_destOrigin + pev->view_ofs);
+			return;
+		}
+		m_takeoverMoveUntil = 0.0f;
+	}
+	if (m_stuckTime > 8.0f && !IsOnLadder() && IsOnFloor() && !m_waitForLanding)
+	{
+		if (TakeoverEnemyAllowed(this, m_nearestEnemy))
+			m_takeoverSkipUntil[ENTINDEX(m_nearestEnemy)] = now + 3.0f;
+		m_nearestEnemy = nullptr;
+		m_navNode.Clear();
+		m_takeoverRequestedGoal = -1;
+		m_takeoverPathTime = 0.0f;
+		m_takeoverPathFailures = 0;
+		ResetStuck();
+	}
+	const bool validEnemy = TakeoverEnemyAllowed(this, m_nearestEnemy);
+	if (!validEnemy || now >= m_takeoverTargetTime)
+	{
+		m_takeoverTargetTime = now + 0.25f;
+		edict_t* best = nullptr;
+		float bestCost = 1.0e20f;
+		m_nearestFriend = nullptr;
+		m_hasFriendsNear = false;
+		m_friendDistance = 999999.0f;
+		m_numFriendsNear = 0;
+		m_numEnemiesLeft = 0;
+		m_numFriendsLeft = 0;
+		const int count = cmin(engine->GetMaxClients(), 32);
+		for (int i = 1; i <= count; ++i)
+		{
+			edict_t* ent = INDEXENT(i);
+			if (FNullEnt(ent) || ent == m_myself || !ent->pvPrivateData || !IsValidPlayer(ent) || !IsAlive(ent))
+				continue;
+			const float distance = (pev->origin - ent->v.origin).GetLength();
+			if (GetRealTeam(ent) == Team::Terrorist)
+			{
+				++m_numFriendsLeft;
+				if (distance < 160.0f)
+				{
+					++m_numFriendsNear;
+					if (distance < m_friendDistance)
+					{
+						m_friendDistance = distance;
+						m_nearestFriend = ent;
+						m_hasFriendsNear = true;
+					}
+				}
+				continue;
+			}
+			if (!TakeoverEnemyAllowed(this, ent))
+				continue;
+			++m_numEnemiesLeft;
+			if (m_takeoverSkipUntil[i] > now)
+				continue;
+			float cost = distance;
+			const int16_t goal = g_clients[i - 1].wp;
+			if (g_isMatrixReady && IsValidWaypoint(m_currentWaypointIndex) && IsValidWaypoint(goal))
+			{
+				const int matrixDistance = g_waypoint->m_distMatrix.Get()[m_currentWaypointIndex * g_numWaypoints + goal];
+				if (matrixDistance >= 0 && matrixDistance < 32767)
+					cost = static_cast<float>(matrixDistance) + distance * 0.05f;
+				else
+					cost += 32767.0f;
+			}
+			if (ent == m_nearestEnemy)
+				cost *= 0.75f; // prevent constantly changing targets at junctions
+			if (cost < bestCost)
+			{
+				bestCost = cost;
+				best = ent;
+			}
+		}
+		if (best != m_nearestEnemy)
+		{
+			m_nearestEnemy = best;
+			m_takeoverRequestedGoal = -1;
+			m_takeoverPathFailures = 0;
+			m_takeoverPathTime = 0.0f;
+			// Keep a ladder/jump traversal intact until safely grounded.
+			if (!IsOnLadder() && IsOnFloor() && !m_waitForLanding)
+				m_navNode.Clear();
+		}
+	}
 
-    m_hasEnemiesNear = false;
-    m_hasEntitiesNear = false; // chase CT players only, not registered NPC targets
-    m_enemyDistance = 999999.0f;
-    m_isEnemyReachable = false;
-    int16_t goal = -1;
-    if (TakeoverEnemyAllowed(this, m_nearestEnemy))
-    {
-        m_enemyOrigin = m_nearestEnemy->v.origin;
-        m_enemyDistance = (pev->origin - m_enemyOrigin).GetLength();
-        m_hasEnemiesNear = CheckVisibility(m_nearestEnemy);
-        if (m_hasEnemiesNear)
-            m_isEnemyReachable = CheckReachable();
-        const int enemyIndex = ENTINDEX(m_nearestEnemy);
-        goal = g_clients[enemyIndex - 1].wp;
-        if (!IsValidWaypoint(goal))
-            goal = g_waypoint->FindNearest(m_nearestEnemy->v.origin);
+	m_hasEnemiesNear = false;
+	m_hasEntitiesNear = false; // chase CT players only, not registered NPC targets
+	m_enemyDistance = 999999.0f;
+	m_isEnemyReachable = false;
+	int16_t goal = -1;
+	if (TakeoverEnemyAllowed(this, m_nearestEnemy))
+	{
+		m_enemyOrigin = m_nearestEnemy->v.origin;
+		m_enemyDistance = (pev->origin - m_enemyOrigin).GetLength();
+		m_hasEnemiesNear = CheckVisibility(m_nearestEnemy);
+		if (m_hasEnemiesNear)
+			m_isEnemyReachable = CheckReachable();
+		const int enemyIndex = ENTINDEX(m_nearestEnemy);
+		goal = g_clients[enemyIndex - 1].wp;
+		if (!IsValidWaypoint(goal))
+			goal = g_waypoint->FindNearest(m_nearestEnemy->v.origin);
 
-        const bool ladderPath = IsOnLadder() || (IsValidWaypoint(m_currentWaypointIndex) &&
-            (m_waypoint.flags & WAYPOINT_LADDER)) || (m_navNode.HasNext() &&
-            IsValidWaypoint(m_navNode.Next()) && (g_waypoint->GetPath(m_navNode.Next())->flags & WAYPOINT_LADDER));
-        const bool near = (pev->origin - m_nearestEnemy->v.origin).GetLengthSquared2D() < squaredf(64.0f) &&
-            cabsf(pev->origin.z - m_nearestEnemy->v.origin.z) < 72.0f;
-        if (m_hasEnemiesNear && (m_isEnemyReachable || near) &&
-            (!ladderPath || near) && !m_waitForLanding && !m_doubleJumpPending)
-        {
-            m_navNode.Clear();
-            m_navNode.Stop();
-            m_takeoverRequestedGoal = -1;
-            m_takeoverPathFailures = 0;
-            m_destOrigin = m_nearestEnemy->v.origin;
-            // Reuse EBot's actual native direct pursuit and stuck avoidance.
-            MoveTo(m_destOrigin + m_nearestEnemy->v.velocity * 0.1f);
-            LookAt(m_enemyOrigin, m_nearestEnemy->v.velocity);
-            KnifeAttack();
-            m_buttons &= ~IN_ATTACK2; // secondary attack reserved for future custom skills
-            if (!near)
-                m_buttons &= ~IN_ATTACK;
-            return;
-        }
-    }
+		const bool ladderPath = IsOnLadder() || (IsValidWaypoint(m_currentWaypointIndex) &&
+			(m_waypoint.flags & WAYPOINT_LADDER)) || (m_navNode.HasNext() &&
+				IsValidWaypoint(m_navNode.Next()) && (g_waypoint->GetPath(m_navNode.Next())->flags & WAYPOINT_LADDER));
+		const bool enemyInMeleeRange = (pev->origin - m_nearestEnemy->v.origin).GetLengthSquared2D() < squaredf(64.0f) &&
+			cabsf(pev->origin.z - m_nearestEnemy->v.origin.z) < 72.0f;
+		if (m_hasEnemiesNear && (m_isEnemyReachable || enemyInMeleeRange) &&
+			(!ladderPath || enemyInMeleeRange) && !m_waitForLanding && !m_doubleJumpPending)
+		{
+			m_navNode.Clear();
+			m_navNode.Stop();
+			m_takeoverRequestedGoal = -1;
+			m_takeoverPathFailures = 0;
+			m_destOrigin = m_nearestEnemy->v.origin;
+			// Reuse EBot's actual native direct pursuit and stuck avoidance.
+			MoveTo(m_destOrigin + m_nearestEnemy->v.velocity * 0.1f);
+			LookAt(m_enemyOrigin, m_nearestEnemy->v.velocity);
+			KnifeAttack();
+			m_buttons &= ~IN_ATTACK2; // secondary attack reserved for future custom skills
+			if (!enemyInMeleeRange)
+				m_buttons &= ~IN_ATTACK;
+			return;
+		}
+	}
 
-    // Use EBot's own pathfinder and navigation. Replan only on meaningful
-    // changes; don't interrupt the original ladder/jump/lift traversal.
-    const bool traversing = IsOnLadder() || m_waitForLanding || m_doubleJumpPending ||
-        m_liftState != LiftState::None || IsLadderJumpNoInputActive(now);
-    if (!IsValidWaypoint(goal))
-    {
-        if (!m_navNode.IsEmpty())
-            goal = m_navNode.Last();
-        else
-            goal = FindGoalZombie();
-    }
-    if (now >= m_takeoverPathTime && (!traversing || m_navNode.IsEmpty()) &&
-        (m_navNode.IsEmpty() || m_takeoverRequestedGoal != goal || m_stuckTime > 4.0f))
-    {
-        m_takeoverPathTime = now + 0.5f;
-        if (m_stuckTime > 4.0f || !IsValidWaypoint(m_currentWaypointIndex) || m_navNode.IsEmpty())
-        {
-            m_navNode.Clear();
-            FindWaypoint();
-        }
-        if (IsValidWaypoint(m_currentWaypointIndex) && IsValidWaypoint(goal))
-        {
-            m_currentGoalIndex = goal;
-            m_takeoverRequestedGoal = goal;
-            if (m_currentWaypointIndex != goal)
-            {
-                m_navNode.Clear();
-                int16_t dest = goal;
-                FindPath(m_currentWaypointIndex, dest);
-                if (!m_navNode.IsEmpty() && m_navNode.Last() == goal)
-                    m_takeoverPathFailures = 0;
-                else
-                    ++m_takeoverPathFailures;
-            }
-            else if (m_hasEnemiesNear && m_nearestEnemy)
-                ++m_takeoverPathFailures;
-            else if (m_nearestEnemy)
-                ++m_takeoverPathFailures;
-            if (m_takeoverPathFailures >= 3 && m_nearestEnemy)
-            {
-                const int i = ENTINDEX(m_nearestEnemy);
-                if (i >= 1 && i <= 32)
-                    m_takeoverSkipUntil[i] = now + 3.0f;
-                m_nearestEnemy = nullptr;
-                m_hasEnemiesNear = false;
-                m_takeoverTargetTime = 0.0f;
-                m_takeoverPathFailures = 0;
-                m_takeoverRequestedGoal = -1;
-                m_navNode.Clear();
-            }
-        }
-    }
-    if (!m_navNode.IsEmpty())
-    {
-        FollowPath();
-        LookAtAround();
-    }
-    else if (IsValidWaypoint(goal))
-    {
-        m_destOrigin = g_waypoint->GetPath(goal)->origin;
-        MoveTo(m_destOrigin);
-        LookAt(m_destOrigin);
-    }
+	// Use EBot's own pathfinder and navigation. Replan only on meaningful
+	// changes; don't interrupt the original ladder/jump/lift traversal.
+	const bool traversing = IsOnLadder() || m_waitForLanding || m_doubleJumpPending ||
+		m_liftState != LiftState::None || IsLadderJumpNoInputActive(now);
+	if (!IsValidWaypoint(goal))
+	{
+		if (!m_navNode.IsEmpty())
+			goal = m_navNode.Last();
+		else
+			goal = FindGoalZombie();
+	}
+	if (now >= m_takeoverPathTime && (!traversing || m_navNode.IsEmpty()) &&
+		(m_navNode.IsEmpty() || m_takeoverRequestedGoal != goal || m_stuckTime > 4.0f))
+	{
+		m_takeoverPathTime = now + 0.5f;
+		if (m_stuckTime > 4.0f || !IsValidWaypoint(m_currentWaypointIndex) || m_navNode.IsEmpty())
+		{
+			m_navNode.Clear();
+			FindWaypoint();
+		}
+		if (IsValidWaypoint(m_currentWaypointIndex) && IsValidWaypoint(goal))
+		{
+			m_currentGoalIndex = goal;
+			m_takeoverRequestedGoal = goal;
+			if (m_currentWaypointIndex != goal)
+			{
+				m_navNode.Clear();
+				int16_t dest = goal;
+				FindPath(m_currentWaypointIndex, dest);
+				if (!m_navNode.IsEmpty() && m_navNode.Last() == goal)
+					m_takeoverPathFailures = 0;
+				else
+					++m_takeoverPathFailures;
+			}
+			else if (m_hasEnemiesNear && m_nearestEnemy)
+				++m_takeoverPathFailures;
+			else if (m_nearestEnemy)
+				++m_takeoverPathFailures;
+			if (m_takeoverPathFailures >= 3 && m_nearestEnemy)
+			{
+				const int i = ENTINDEX(m_nearestEnemy);
+				if (i >= 1 && i <= 32)
+					m_takeoverSkipUntil[i] = now + 3.0f;
+				m_nearestEnemy = nullptr;
+				m_hasEnemiesNear = false;
+				m_takeoverTargetTime = 0.0f;
+				m_takeoverPathFailures = 0;
+				m_takeoverRequestedGoal = -1;
+				m_navNode.Clear();
+			}
+		}
+	}
+	if (!m_navNode.IsEmpty())
+	{
+		FollowPath();
+		LookAtAround();
+	}
+	else if (IsValidWaypoint(goal))
+	{
+		m_destOrigin = g_waypoint->GetPath(goal)->origin;
+		MoveTo(m_destOrigin);
+		LookAt(m_destOrigin);
+	}
 }
 
 void Bot::TakeoverSlowThink(void)
 {
-    const float now = engine->GetTime();
-    // Deliberately omit ordinary bot-only slow-think (HP multiplier, ping,
-    // buying, weapon selection, grenades, team rewriting, etc.).
-    if (m_waypointTime < now && !IsOnLadder() && !m_waitForLanding && IsOnFloor())
-    {
-        m_navNode.Clear();
-        m_takeoverPathTime = 0.0f;
-        FindWaypoint();
-    }
+	const float now = engine->GetTime();
+	// Deliberately omit ordinary bot-only slow-think (HP multiplier, ping,
+	// buying, weapon selection, grenades, team rewriting, etc.).
+	if (m_waypointTime < now && !IsOnLadder() && !m_waitForLanding && IsOnFloor())
+	{
+		m_navNode.Clear();
+		m_takeoverPathTime = 0.0f;
+		FindWaypoint();
+	}
 }
